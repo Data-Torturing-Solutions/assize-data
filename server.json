@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "uk.co.assizedata/projects",
+  "title": "Assize Data: UK public data",
+  "description": "UK public datasets: earthquakes, wrecks, level crossings, crime since 1898 and more. No key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://assizedata.co.uk/projects/api/",
+  "repository": { "url": "https://github.com/Data-Torturing-Solutions/assize-data", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://assizedata.co.uk/projects/api/mcp" }]
+}

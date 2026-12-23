@@ -1,0 +1,18 @@
+# Publishes to PyPI when a GitHub release is published, by trusted publishing: PyPI trusts this workflow, so there is no
+# token to keep. PyPI's side (Account, Publishing): owner Data-Torturing-Solutions, repository assize-data, workflow
+# publish.yml, environment pypi.
+name: Publish
+on:
+  release: { types: [published] }
+permissions: { contents: read }
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { id-token: write, contents: read }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run --with pytest --with pandas pytest -q
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1

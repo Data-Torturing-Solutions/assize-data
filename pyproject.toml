@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "assize-data"
+dynamic = ["version"]
+description = "Python client for Assize Data's open UK public datasets: earthquakes, level crossings, protected wrecks, treasure finds, recorded crime since 1898 and more."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Assize Data Ltd" }]
+keywords = ["open data", "uk", "public data", "government data", "statistics", "datasets"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=2.0"]
+
+[project.urls]
+Homepage = "https://assizedata.co.uk/projects/"
+Documentation = "https://assizedata.co.uk/projects/api/"
+Source = "https://github.com/Data-Torturing-Solutions/assize-data"
+Issues = "https://github.com/Data-Torturing-Solutions/assize-data/issues"
+
+[project.scripts]
+assize-data = "assize_data.__main__:main"
+
+[tool.hatch.version]
+path = "src/assize_data/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assize_data"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
