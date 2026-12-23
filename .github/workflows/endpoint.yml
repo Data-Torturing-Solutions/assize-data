@@ -1,0 +1,21 @@
+# Is the public MCP server reachable from a cloud host, as most AI clients are? Fails if it is refused.
+name: Endpoint
+on:
+  workflow_dispatch:
+  push: { branches: [check-endpoint] }
+  schedule: [{ cron: "17 6 * * *" }]
+permissions: {}
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          bad=0
+          for ua in "assize-data-endpoint-check/1.0 (+https://assizedata.co.uk)" "node" "python-httpx/0.28.1"; do
+            code=$(curl -s -m 30 -o body -D head -w '%{http_code}' -A "$ua" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+              -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}' https://assizedata.co.uk/projects/api/mcp)
+            echo "$ua: $code $(grep -i '^cf-mitigated' head | tr -d '\r') ray $(grep -i '^cf-ray' head | tr -d '\r') $(grep -oi '<title>[^<]*' body | head -1)"
+            [ "$code" = 200 ] || bad=1
+          done
+          code=$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://assizedata.co.uk/projects/api/v1/projects); echo "JSON API: $code"; [ "$code" = 200 ] || bad=1
+          exit $bad
