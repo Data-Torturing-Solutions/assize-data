@@ -9,6 +9,10 @@ jobs:
   reach:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: The Python client
+        run: uv run python -c "import assize_data as ad; q = ad.query('uk-earthquakes', 'events', min={'mag':5}, order='-mag', limit=3); assert len(q) == 3; t = ad.table('protected-wrecks', 'wrecks'); assert len(t) > 50; print(q, t, len(ad.search('dorset')))"
       - run: |
           bad=0
           for ua in "assize-data-endpoint-check/1.0 (+https://assizedata.co.uk)" "node" "python-httpx/0.28.1"; do
